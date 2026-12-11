@@ -204,15 +204,16 @@ footer .tel{font:900 28px Archivo,sans-serif;white-space:nowrap;color:#fff}
 
 <section class="band" id="check"><div class="wrap check">
   <div><h2>Get your free Google check</h2><p style="margin-top:14px;color:var(--mut)">Tell us who you are and where you work. Within one working day we'll WhatsApp you a one-page check comparing you with the top 3 firms in your area, plus a sample homepage. No obligation.</p></div>
-  <form id="f" name="free-check" method="POST" action="https://formsubmit.co/506f48e33a09b31578c0224adfb09ae1" novalidate>
-    <input type="hidden" name="_subject" value="New free Google check request">
-    <input type="hidden" name="_template" value="table">
-    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-    <label>Your name<input id="nm" name="nm" autocomplete="name" required></label>
-    <label>Business name<input id="bz" name="bz" autocomplete="organization" required></label>
-    <label>Trade<select id="tr" name="tr"><option>Plumbing and heating</option><option>Electrical</option><option>Building and roofing</option><option>Removals / man and van</option><option>Cleaning</option><option>Painting and decorating</option><option>Handyman</option><option>Other trade</option></select></label>
-    <label>Main area<input id="ar" name="ar" placeholder="e.g. Croydon, Leeds, Cardiff"></label>
-    <label class="full">Mobile or WhatsApp<input id="ph" name="ph" type="tel" autocomplete="tel" inputmode="tel" required></label>
+  <form id="f" name="free-check" method="POST" action="https://api.web3forms.com/submit" novalidate>
+    <input type="hidden" name="access_key" value="7a8c31ea-aae1-4531-b882-55563fcd7e24">
+    <input type="hidden" name="subject" value="New free Google check request">
+    <input type="hidden" name="from_name" value="TradesBusy website">
+    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+    <label>Your name<input id="nm" name="Name" autocomplete="name" required></label>
+    <label>Business name<input id="bz" name="Business" autocomplete="organization" required></label>
+    <label>Trade<select id="tr" name="Trade"><option>Plumbing and heating</option><option>Electrical</option><option>Building and roofing</option><option>Removals / man and van</option><option>Cleaning</option><option>Painting and decorating</option><option>Handyman</option><option>Other trade</option></select></label>
+    <label>Main area<input id="ar" name="Area" placeholder="e.g. Croydon, Leeds, Cardiff"></label>
+    <label class="full">Mobile or WhatsApp<input id="ph" name="Phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
     <button class="btn b full" type="submit">Send me my free check</button>
     <div class="ok" id="ok" role="status"></div>
   </form>
@@ -241,11 +242,11 @@ footer .tel{font:900 28px Archivo,sans-serif;white-space:nowrap;color:#fff}
     const bz = document.getElementById('bz').value.trim();
     const ph = document.getElementById('ph').value.trim();
     if (!nm || !bz || !ph) { ok.textContent = 'Please add your name, business name and mobile so we can send the check.'; ok.classList.add('on'); return; }
-    const data = new URLSearchParams(new FormData(f)).toString();
+    const data = JSON.stringify(Object.fromEntries(new FormData(f)));
     ok.textContent = 'Sending...'; ok.classList.add('on');
     const ac = new AbortController(); setTimeout(() => ac.abort(), 20000);
-    fetch('https://formsubmit.co/ajax/506f48e33a09b31578c0224adfb09ae1', { method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json' }, body: data })
-      .then(r => { if (!r.ok) throw new Error(); ok.textContent = 'Thanks, ' + nm.split(' ')[0] + '. We will message you within one working day with your free Google check.'; f.reset(); })
+    fetch('https://api.web3forms.com/submit', { method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: data })
+      .then(r => r.json()).then(j => { if (!j.success) throw new Error(); ok.textContent = 'Thanks, ' + nm.split(' ')[0] + '. We will message you within one working day with your free Google check.'; f.reset(); })
       .catch(() => { ok.textContent = 'Sorry, that did not send. Please email hello@tradesbusy.co.uk instead.'; });
     ok.classList.add('on');
   });
