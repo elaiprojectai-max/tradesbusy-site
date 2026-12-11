@@ -204,7 +204,7 @@ footer .tel{font:900 28px Archivo,sans-serif;white-space:nowrap;color:#fff}
 
 <section class="band" id="check"><div class="wrap check">
   <div><h2>Get your free Google check</h2><p style="margin-top:14px;color:var(--mut)">Tell us who you are and where you work. Within one working day we'll WhatsApp you a one-page check comparing you with the top 3 firms in your area, plus a sample homepage. No obligation.</p></div>
-  <form id="f" name="free-check" method="POST" action="https://formsubmit.co/hello@tradesbusy.co.uk" novalidate>
+  <form id="f" name="free-check" method="POST" action="https://formsubmit.co/506f48e33a09b31578c0224adfb09ae1" novalidate>
     <input type="hidden" name="_subject" value="New free Google check request">
     <input type="hidden" name="_template" value="table">
     <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
@@ -243,7 +243,8 @@ footer .tel{font:900 28px Archivo,sans-serif;white-space:nowrap;color:#fff}
     if (!nm || !bz || !ph) { ok.textContent = 'Please add your name, business name and mobile so we can send the check.'; ok.classList.add('on'); return; }
     const data = new URLSearchParams(new FormData(f)).toString();
     ok.textContent = 'Sending...'; ok.classList.add('on');
-    fetch('https://formsubmit.co/ajax/hello@tradesbusy.co.uk', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json' }, body: data })
+    const ac = new AbortController(); setTimeout(() => ac.abort(), 20000);
+    fetch('https://formsubmit.co/ajax/506f48e33a09b31578c0224adfb09ae1', { method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json' }, body: data })
       .then(r => { if (!r.ok) throw new Error(); ok.textContent = 'Thanks, ' + nm.split(' ')[0] + '. We will message you within one working day with your free Google check.'; f.reset(); })
       .catch(() => { ok.textContent = 'Sorry, that did not send. Please email hello@tradesbusy.co.uk instead.'; });
     ok.classList.add('on');
