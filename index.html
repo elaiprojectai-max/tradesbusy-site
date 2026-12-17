@@ -265,7 +265,7 @@ footer .tel{font:900 28px Archivo,sans-serif;white-space:nowrap;color:#fff}
     ok.textContent = 'Sending...'; ok.classList.add('on');
     const ac = new AbortController(); setTimeout(() => ac.abort(), 20000);
     fetch('https://api.web3forms.com/submit', { method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: data })
-      .then(r => r.json()).then(j => { if (!j.success) throw new Error(); ok.textContent = 'Thanks, ' + nm.split(' ')[0] + '. We will message you within one working day with your free review pack.'; f.reset(); })
+      .then(r => r.json()).then(j => { if (!j.success) throw new Error(); ok.textContent = 'Thanks, ' + nm.split(' ')[0] + '. Got it! We will message you within 3 working hours (Monday to Saturday, 8am to 7pm) about your free review pack.'; f.reset(); })
       .catch(() => { ok.textContent = 'Sorry, that did not send. Please email hello@tradesbusy.co.uk instead.'; });
     ok.classList.add('on');
   });
