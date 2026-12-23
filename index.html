@@ -374,7 +374,7 @@ f.addEventListener('submit', e => {
 .hp-q button::after,.hp-go::after{content:"";flex:none;width:7px;height:7px;border-top:2px solid var(--blue);border-right:2px solid var(--blue);transform:rotate(45deg)}
 .hp-q button:hover{border-color:var(--blue)}.hp-go{background:var(--hv);border-color:var(--hv)}.hp-go::after{border-color:var(--navy)}
 .hp form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:12px 14px;border:0;border-top:1px solid var(--line);box-shadow:none;background:#fff}
-.hp form input{min-height:46px;width:100%}.hp form button{min-height:46px;padding:0 16px;border:0;border-radius:6px;background:var(--blue);color:#fff;font:600 15px Archivo,sans-serif;cursor:pointer}
+.hp form label{grid-column:1/-1;display:block;margin:0;color:var(--navy);font:700 15px/1.25 Archivo,sans-serif}.hp form input{min-height:46px;width:100%;margin:0}.hp form button{min-height:46px;padding:0 16px;border:0;border-radius:6px;background:var(--blue);color:#fff;font:600 15px Archivo,sans-serif;cursor:pointer}
 @media(max-width:600px){.hp{right:16px;bottom:16px}.hp-b{height:48px;padding:0 18px 0 15px;font-size:15px}.hp.open .hp-b{display:none}.hp-p{margin:0;max-height:min(560px,calc(100dvh - 90px))}}
 @media(prefers-reduced-motion:reduce){.hp-b{transition:none}}
 @media(prefers-reduced-motion:no-preference){.hp-b:hover circle{animation:hpd .9s ease-in-out infinite}.hp-b:hover circle:nth-of-type(2){animation-delay:.12s}.hp-b:hover circle:nth-of-type(3){animation-delay:.24s}@keyframes hpd{0%,60%,100%{transform:none}30%{transform:translateY(-3px)}}}
@@ -391,7 +391,7 @@ f.addEventListener('submit', e => {
         <button type="button" data-k="website">A website for my firm</button>
       </div>
     </div>
-    <form id="hpf"><input id="hpi" aria-label="Your question" placeholder="Or type a question" maxlength="300" autocomplete="off"><button type="submit">Ask</button></form>
+    <form id="hpf"><label for="hpi">Ask us anything</label><input id="hpi" placeholder="Type your question" maxlength="300" autocomplete="off"><button type="submit">Ask</button></form>
   </section>
   <button class="hp-b" id="hpb" type="button" aria-expanded="false" aria-controls="hpp" aria-label="Ask us, opens the TradesBusy AI assistant">
     <svg class="hp-d" viewBox="0 0 30 12" aria-hidden="true"><circle cx="4" cy="6" r="3.6"/><circle cx="15" cy="6" r="3.6"/><circle cx="26" cy="6" r="3.6"/></svg><span>Ask us</span>
