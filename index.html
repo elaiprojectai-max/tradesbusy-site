@@ -121,7 +121,7 @@ td.t{text-align:center;color:var(--blue);font-weight:700}td.t.o{color:#b9bfcf}
 .tag{align-self:flex-start;font-size:12px;font-weight:600;color:var(--navy);background:var(--hv);padding:2px 10px;border-radius:99px}
 .note{color:var(--mut);font-size:14px;margin-top:18px}
 /* worth it slider */
-.job{margin-top:32px;background:var(--navy);color:#fff;border-radius:14px;padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,5vw,72px);align-items:center}.job h3{color:#fff;font-size:26px}.job label{display:block;color:#fff;font:500 16px Inter,sans-serif;margin-top:16px}.job output{font-weight:700}.job input{display:block;width:100%;height:44px;accent-color:var(--hv);padding:0;border:0;background:none}.job .a b{display:block;font:800 clamp(34px,4.2vw,56px)/1.02 Archivo,sans-serif;font-stretch:110%;letter-spacing:-.035em;color:var(--hv)}.job .a p{margin-top:12px;color:#d3dbf8}@media(max-width:820px){.job{grid-template-columns:minmax(0,1fr)}}
+.job{margin-top:32px;background:var(--navy);color:#fff;border-radius:14px;padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,5vw,72px);align-items:center}.job h3{color:#fff;font-size:26px}.job label{display:block;color:#fff;font:500 16px Inter,sans-serif;margin-top:16px}.job output{font-weight:700}.job input{display:block;width:100%;height:44px;accent-color:var(--hv);padding:0;border:0;background:none}.job .per{display:inline-flex;gap:4px;margin-top:18px;padding:4px;border-radius:999px;background:#ffffff1a}.job .per button{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:none;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}.job .per button:hover{background:#ffffff1a}.job .per button[aria-pressed=true]{background:var(--hv);color:var(--navy)}.job .per button:focus-visible{outline:3px solid #fff;outline-offset:2px}.job .a{display:grid;align-content:center;min-height:226px}.job .a b{display:block;text-wrap:balance;font:800 clamp(34px,4.2vw,56px)/1.02 Archivo,sans-serif;font-stretch:110%;letter-spacing:-.035em;color:var(--hv)}.job .a p{margin-top:12px;color:#d3dbf8}@media(max-width:820px){.job{grid-template-columns:minmax(0,1fr)}.job .a{align-content:start;min-height:252px}}@media(max-width:360px){.job .a{min-height:296px}}
 /* who */
 .who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
@@ -237,7 +237,7 @@ nav .links{display:none;position:absolute;top:100%;left:12px;right:12px;flex-dir
 <div class="card"><h3>Growth</h3><p class="for">For firms that want to add Google Ads.</p><div class="price">Ask us</div><ul><li>Everything in Core</li><li>One-page website, updated every month with new photos and reviews</li><li>Monthly results report</li><li>Google Ads by arrangement: ask us first</li><li>We agree a plan, a budget and our monthly price with you before any ads run</li><li>Ad spend paid to Google by you</li></ul></div>
 </div>
 <p class="note">Starter is free until you get 5 new Google reviews. Core and Growth are paid from the day you upgrade. No contract. Your one-page website is included in every plan and stays live while you're a client. Missed-call text back works for calls from mobiles. It depends on your mobile network and plan, so we check yours first.</p>
-<div class="job"><div><h3>Is it worth it for you?</h3><label for="jv">Your average job is worth <output id="jo" for="jv">£250</output></label><input type="range" id="jv" min="50" max="3000" step="50" value="250"></div><div class="a" aria-live="polite"><b id="jr">8 extra jobs a year</b><p id="jt">covers a full year of Core (£1,788), before your own costs. We can’t promise a number of jobs. This is just the number it has to beat.</p></div></div>
+<div class="job"><div><h3>Is it worth it for you?</h3><div class="per" id="jp" role="group" aria-label="Show the result"><button type="button" data-p="month" aria-pressed="false">Per month</button><button type="button" data-p="year" aria-pressed="true">Per year</button></div><label for="jv">Your average job is worth <output id="jo" for="jv">£250</output></label><input type="range" id="jv" min="50" max="3000" step="50" value="250"></div><div class="a" aria-live="polite"><b id="jr">8 extra jobs a year</b><p id="jt">covers a full year of Core (£1,788), before your own costs. We can’t promise a number of jobs. This is just the number it has to beat.</p></div></div>
 </div></section>
 
 <section class="band" id="who"><div class="wrap who">
@@ -328,13 +328,27 @@ addEventListener('scroll', onScroll, { passive: true }); onScroll();
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
 document.querySelectorAll('.band:not(.hero) .wrap').forEach(el => { el.classList.add('rv'); io.observe(el); });
 
-// Worth it slider: extra jobs that cover a year of Core
-const jv = document.getElementById('jv');
+// Worth it slider: extra jobs that cover Core, for a month or a full year.
+// The month view always gives the yearly count too, so the two views agree when part of a job's value carries over.
+const jv = document.getElementById('jv'), jp = document.getElementById('jp');
+const CORE = 149, YEAR = CORE * 12;
+let per = 'year';
 const worth = () => {
-  const v = +jv.value, k = Math.ceil(149 * 12 / v);
-  document.getElementById('jo').textContent = '£' + v.toLocaleString('en-GB');
-  document.getElementById('jr').textContent = k + (k === 1 ? ' extra job a year' : ' extra jobs a year');
+  const v = +jv.value, gbp = n => '£' + n.toLocaleString('en-GB'), jobs = n => n + (n === 1 ? ' extra job' : ' extra jobs');
+  const year = Math.ceil(YEAR / v), month = Math.ceil(CORE / v), months = Math.floor(v / CORE);
+  const end = ' We can’t promise a number of jobs. This is just the number it has to beat.';
+  let head = jobs(year) + ' a year', text = `covers a full year of Core (${gbp(YEAR)}), before your own costs.`;
+  if (per === 'month') {
+    if (months >= 12) head = '1 extra job covers a full year';
+    else if (months >= 2) { head = `1 extra job covers ${months} months`; text = `of Core at ${gbp(CORE)} a month, before your own costs. A full year takes ${year}.`; }
+    else { head = jobs(month) + ' a month'; text = `covers a month of Core (${gbp(CORE)}), before your own costs.` + (month * 12 === year ? ` That’s ${year} over a full year.` : ` A full year takes ${year}, because what’s left over counts towards the next month.`); }
+    if (months >= 12) text = `of Core (${gbp(YEAR)}), before your own costs.`;
+  }
+  document.getElementById('jo').textContent = gbp(v);
+  document.getElementById('jr').textContent = head;
+  document.getElementById('jt').textContent = text + end;
 };
+jp.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; per = b.dataset.p; jp.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); worth(); });
 jv.addEventListener('input', worth); worth();
 
 const f = document.getElementById('f');
@@ -472,7 +486,7 @@ $('hpq').addEventListener('click', e => { const b = e.target.closest('button'); 
 $('hpf').addEventListener('submit', e => { e.preventDefault(); const q = input.value.trim(); if (!q || busy) return; input.value = ''; ask(q); });
 
 // Step aside whenever the button would sit on top of a page button, the form, the slider or a link
-const avoid = [...document.querySelectorAll('.cta .btn, .card .btn, #f, .job input, footer a')];
+const avoid = [...document.querySelectorAll('.cta .btn, .card .btn, #f, .job, footer a')];
 function place() {
   const gap = small.matches ? 16 : 20;
   const x = innerWidth - gap - btn.offsetWidth - 6, y = innerHeight - gap - btn.offsetHeight - 6;
