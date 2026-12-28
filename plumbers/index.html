@@ -84,25 +84,28 @@ nav a:focus-visible,nav button:focus-visible,.hero a:focus-visible,footer a:focu
 @media(min-width:761px) and (max-width:960px){nav .in{gap:16px}.links{gap:16px}.links a{font-size:16px}.links a,nav .btn{white-space:nowrap}nav .btn{padding:0 14px}}
 @media(min-width:761px) and (max-width:900px){nav .btn{display:none}.links{gap:24px}}
 /* Floating glass menu, picked by Ike 28 Dec 2026 */
-nav{background:none;border:0;padding:12px max(3vw,12px);margin-bottom:-88px;pointer-events:none}html{scroll-padding-top:104px}
+nav{background:none;border:0;padding:12px max(5vw,20px);margin-bottom:-88px;pointer-events:none}html{scroll-padding-top:104px}
 nav+*:not(#_){border-top:76px solid #0000;background-origin:border-box}
-nav .in{pointer-events:auto;max-width:1160px;min-height:64px;margin:auto;padding:8px 8px 8px 16px;border-radius:20px;background:linear-gradient(180deg,#fffffffa,#eef2ffe0);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #1f45d61f,0 2px 4px #060b2633,0 18px 40px -8px #060b2680}
-nav .logo{color:var(--navy)}nav .logo b{color:var(--blue)}.links a,.mb{color:var(--navy)}
-.links{position:relative;gap:2px}.links a{position:relative;z-index:1;padding:10px 16px;border-radius:12px;transition:color .2s}.links a:hover{color:var(--navy);text-decoration:none}
+nav .in{pointer-events:auto;min-height:64px;padding:0}
+/* Ike, 28 Dec 2026: glass behind the menu only. The logo sits on the page: white on blue, navy on white, over a soft fade once you scroll */
+.glass{display:flex;align-items:center;gap:12px;margin-left:auto;padding:8px;border-radius:20px;background:linear-gradient(180deg,#fffffffa,#eef2ffe0);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #1f45d61f,0 2px 4px #060b2633,0 18px 40px -8px #060b2680}
+nav::before{content:"";position:absolute;z-index:-1;inset:0 0 -20px;opacity:0;background:linear-gradient(#122a92 50%,#122a9200);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);-webkit-mask:linear-gradient(#000 60%,#0000);mask:linear-gradient(#000 60%,#0000);transition:opacity .2s}nav.moved::before{opacity:1}nav.light::before{background:linear-gradient(#fff 50%,#fff0)}
+nav .logo,nav .logo b{color:#fff;transition:color .2s}nav.light .logo{color:var(--navy)}nav.light .logo b{color:var(--blue)}.links a,.mb{color:var(--navy)}
+.links{position:relative;gap:2px;margin:0}.links a{position:relative;z-index:1;padding:10px 16px;border-radius:12px;transition:color .2s}.links a:hover{color:var(--navy);text-decoration:none}
 .glide{position:absolute;top:0;left:0;height:100%;border-radius:12px;opacity:0;background:linear-gradient(180deg,#3d63f0,#1f45d6);box-shadow:inset 0 1px 0 #ffffff66,0 6px 16px #1f45d673;transition:transform .32s cubic-bezier(.3,1.25,.5,1),width .32s cubic-bezier(.3,1.25,.5,1),opacity .2s}
 nav .btn{min-height:48px;border:0;border-radius:14px;color:#fff;background:linear-gradient(180deg,#1b2a6b,#0b1440);box-shadow:inset 0 1px 0 #ffffff40,0 6px 14px #0b144059;transition:transform .2s,box-shadow .2s}nav .btn:hover{color:#fff;background:linear-gradient(180deg,#24378a,#101c55);transform:translateY(-1px);box-shadow:inset 0 1px 0 #ffffff4d,0 10px 20px #0b144073}nav .btn:active{transform:none}
 nav a:focus-visible,nav button:focus-visible{outline-color:var(--blue)}
 .mb{min-height:48px;padding:0 18px;border-radius:14px;background:#1f45d61a;transition:background .2s,color .2s}nav.open .mb{background:linear-gradient(180deg,#3d63f0,#1f45d6);color:#fff}
-@media(min-width:761px){.links a.lit{color:#fff}}@media(min-width:761px) and (max-width:960px){.links a{padding:10px 11px}.links{gap:0}nav .in{gap:10px}}
-@media(max-width:760px){.glide{display:none}.links{position:absolute;display:flex;visibility:hidden;opacity:0;transform:scale(.96) translateY(-8px);transform-origin:top right;transition:opacity .2s,transform .24s cubic-bezier(.3,1.25,.5,1),visibility .2s;left:0;right:0;top:calc(100% + 8px);padding:8px;border:0;border-radius:20px;background:#fff;box-shadow:0 2px 4px #060b2633,0 28px 60px #060b2699}
+@media(min-width:761px){.links a.lit{color:#fff}}@media(min-width:761px) and (max-width:960px){.links a{padding:10px 11px}.links{gap:0}nav .in,.glass{gap:8px}}
+@media(max-width:760px){.glide{display:none}.glass{display:contents}.mb{background:linear-gradient(180deg,#fffffffa,#eef2ffe0);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #1f45d61f,0 2px 4px #060b2633,0 18px 40px -8px #060b2680}.links{position:absolute;display:flex;visibility:hidden;opacity:0;transform:scale(.96) translateY(-8px);transform-origin:top right;transition:opacity .2s,transform .24s cubic-bezier(.3,1.25,.5,1),visibility .2s;left:-8px;right:-8px;top:calc(100% + 8px);padding:8px;border:0;border-radius:20px;background:#fff;box-shadow:0 2px 4px #060b2633,0 28px 60px #060b2699}
 nav.open .links{visibility:visible;opacity:1;transform:none}.links a{padding:15px 16px;border:0;border-radius:14px}.links a[aria-current]{background:#1f45d617;color:var(--blue)}.links a:active{background:#1f45d62e}}</style>
 </head>
 <body>
 <nav><div class="in">
 <a class="logo" href="/" aria-label="TradesBusy home"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" rx="12" fill="#ffe14d"/><g transform="translate(11.4 11.4) scale(.62)"><rect width="60" height="60" rx="13" fill="#12141c"/><path fill="#ffe14d" d="M9 16h20v5.6h-6.7V40H15.7V21.6H9zM31 16h10.4c5 0 7.8 2.4 7.8 6 0 2.6-1.6 4.4-4.4 4.8 3.2.3 5 2.4 5 5.3 0 4-3 6.9-8.6 6.9H31zm6.5 5.1v4.7h3.6c1.6 0 2.4-.9 2.4-2.4s-.8-2.3-2.4-2.3zm0 9.3V35h3.8c1.8 0 2.8-.9 2.8-2.3s-1-2.3-2.8-2.3z"/><rect x="9" y="45" width="42" height="3.2" fill="#ffe14d"/></g></svg><span>Trades<b>Busy</b></span></a>
 <button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-<div class="links" id="menu"><a href="/#manage">What we do</a><a href="/#report">Sample report</a><a href="/#packages">Prices</a><a href="/#faq">Questions</a></div>
-<a class="btn" href="/#check">Get a free review</a>
+<div class="glass"><div class="links" id="menu"><a href="/#manage">What we do</a><a href="/#report">Sample report</a><a href="/#packages">Prices</a><a href="/#faq">Questions</a></div>
+<a class="btn" href="/#check">Get a free review</a></div>
 </div></nav>
 <header class="hero"><div class="in"><div><p class="who">For plumbers and heating engineers</p><h1 style="font-size:clamp(38px,4.8vw,62px)">More boiler and plumbing jobs, without paying for shared leads</h1><p class="sub">When a boiler breaks, people search, compare a few names and ring the one they trust. We help you look like that firm.</p>
 <a class="btn" href="/#check">Get your free online review</a><p class="fine">Free. Yours within 1 working day.</p><p class="cost"><b>Want us to do the work?</b> Starter is free until you have 5 new Google reviews, then £79 a month. Core is £149 a month from day one. <a href="/#packages" style="white-space:nowrap">See prices</a></p></div><figure><div class="phone"><img src="/assets/report-phone.webp" alt="Top of a sample monthly results report on a phone: 4 jobs booked from missed calls, 18 missed calls, 11 people texted back and 7 new Google reviews" width="660" height="1240" fetchpriority=high></div><figcaption>The report you get every month. Sample, made-up firm.</figcaption></figure></div></header>
@@ -127,6 +130,10 @@ const rest = () => lit(menu.querySelector('[aria-current]'));
 menu.querySelectorAll('a').forEach(a => { a.addEventListener('pointerenter', () => lit(a)); a.addEventListener('focus', () => lit(a)); a.addEventListener('blur', rest); });
 menu.addEventListener('pointerleave', rest); addEventListener('resize', rest);
 new MutationObserver(() => menu.matches(':hover') || rest()).observe(menu, { attributes: true, subtree: true, attributeFilter: ['aria-current'] });
+// The logo is white over the blue parts of the page and navy over the white parts
+const blues = document.querySelectorAll('.hero, .top, footer');
+const tint = () => { nav.classList.toggle('moved', scrollY > 6); nav.classList.toggle('light', ![...blues].some(x => { const r = x.getBoundingClientRect(); return r.top <= 44 && r.bottom > 44; })); };
+addEventListener('scroll', tint, { passive: true }); addEventListener('resize', tint); tint();
 // Light up the menu item for the part of the page on screen
 const items = [...document.querySelectorAll('#menu a')];
 if ('IntersectionObserver' in window) {
