@@ -78,7 +78,11 @@ nav .btn,.hero .btn{background:#fff;border-color:#fff;color:#1735ab}nav .btn:hov
 .top{padding:clamp(40px,6vw,80px) max(5vw,20px)}.top>div{max-width:720px;margin:0 auto}.top.wd>div{max-width:780px}.top h1{font-size:clamp(38px,5vw,60px)}
 footer{border:0;background:#0b1440;color:#c3cbe8}footer .logo,footer .logo b,footer a:not(.logo){color:#fff}
 nav a:focus-visible,nav button:focus-visible,.hero a:focus-visible,footer a:focus-visible{outline-color:#fff}
-@media(max-width:760px){.links{background:#132a8f;border-color:#ffffff26}.links a{border-color:#ffffff26}}</style>
+@media(max-width:760px){.links{background:#132a8f;border-color:#ffffff26}.links a{border-color:#ffffff26}}
+/* Ike, 28 Dec 2026: "the menu text give it more weight" */
+.links a,.mb,nav .btn{font-weight:700}.links a{font-size:17px}@media(max-width:760px){.links a{font-size:20px}.mb{font-size:18px}}
+@media(min-width:761px) and (max-width:960px){nav .in{gap:16px}.links{gap:16px}.links a{font-size:16px}.links a,nav .btn{white-space:nowrap}nav .btn{padding:0 14px}}
+@media(min-width:761px) and (max-width:900px){nav .btn{display:none}.links{gap:24px}}</style>
 </head>
 <body>
 <nav><div class="in">
